@@ -1,6 +1,6 @@
 /* Menu, image fallbacks and a persistent local shopping basket. */
 const $ = id => document.getElementById(id);
-const photos = {'hero-pasta':'1473093295043-cdd812d0e601','side-salad':'1512621776951-a57141f2eefd','veg-crunch':'1540420773420-3366772f4999',salmon:'1467003909585-2f8a72700288',steak:'1546833999-b9f581a1996d',soup:'1547592166-23ac45744acd','dessert-cake':'1578985545062-69928b1d9587','tea-set':'1544787219-7f47ccb76574',burger:'1568901346375-23c9450c58cd',pizza:'1574071318508-1cdbab80d002',chef:'1577219491135-ce391730fb2c'};
+const photos = {'hero-pasta':'1551183053-bf91a1d81141','side-salad':'1512621776951-a57141f2eefd','veg-crunch':'1540420773420-3366772f4999',salmon:'1467003909585-2f8a72700288',steak:'1546833999-b9f581a1996d',soup:'1547592166-23ac45744acd','dessert-cake':'1578985545062-69928b1d9587','tea-set':'1544787219-7f47ccb76574',burger:'1568901346375-23c9450c58cd',pizza:'1574071318508-1cdbab80d002',chef:'1577219491135-ce391730fb2c'};
 function setPhoto(img,key){img.onerror=()=>{img.onerror=null;img.src='https://images.unsplash.com/photo-'+photos[key]+'?auto=format&fit=crop&w='+(img.classList.contains('hero-dish')?760:img.classList.contains('feature-photo')?700:300)+'&q=75'};img.src='assets/images/'+key+(key==='chef'?'.jpg':'.png')}
 function readLocal(key, fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function saveLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
